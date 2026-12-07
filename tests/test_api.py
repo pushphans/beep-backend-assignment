@@ -11,6 +11,17 @@ def client():
         yield client
 
 
+def test_root_redirects_to_swagger_docs(client):
+    redirect = client.get("/", follow_redirects=False)
+    assert redirect.status_code == 307
+    assert redirect.headers["location"] == "/docs"
+
+    docs = client.get("/", follow_redirects=True)
+    assert docs.status_code == 200
+    assert docs.url.path == "/docs"
+    assert "Swagger UI" in docs.text
+
+
 def test_jobs_default_feed(client):
     response = client.get("/jobs")
     assert response.status_code == 200

@@ -5,12 +5,18 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 from jobfeed.feed import load, search
 
 
 JOBS_PATH = Path(__file__).resolve().parents[1] / "data" / "jobs.json"
 app = FastAPI(title="Job Feed")
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/jobs")
