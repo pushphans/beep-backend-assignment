@@ -1,0 +1,16 @@
+# Local Python environments
+.venv/
+venv/
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
